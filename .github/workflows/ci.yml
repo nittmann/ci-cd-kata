@@ -20,3 +20,12 @@ jobs:
         run: npm run lint
       - name: Run tests
         run: npm test
+      - name: Build Docker image
+        run: docker build -t ci-cd-kata:${{ github.sha }} .
+      - name: Save Docker image
+        run: docker save ci-cd-kata:${{ github.sha }} -o ci-cd-kata-image.tar
+      - name: Upload Docker image
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-cd-kata-docker-image
+          path: ci-cd-kata-image.tar
